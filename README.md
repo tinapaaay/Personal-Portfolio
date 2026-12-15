@@ -1,6 +1,8 @@
 # Personal Portfolio
 
-A responsive multi-page personal portfolio website built with HTML and CSS.
+A responsive multi-page personal portfolio website built with HTML, CSS and JavaScript, with GSAP scroll animations.
+
+**Live site:** [https://tinapaaay.github.io/Personal-Portfolio/](https://tinapaaay.github.io/Personal-Portfolio/)
 
 This project is part of the [Personal Portfolio project on roadmap.sh](https://roadmap.sh/projects/portfolio-website). I converted my previous HTML-only website into a personal portfolio and used CSS to improve its layout, styling, and responsiveness.
 
@@ -8,7 +10,7 @@ This project is part of the [Personal Portfolio project on roadmap.sh](https://r
 
 - Home
 - About
-- Projects (with two case studies)
+- Projects (with four case studies)
 - Articles
 - Contact
 - Résumé
@@ -20,7 +22,7 @@ This project is part of the [Personal Portfolio project on roadmap.sh](https://r
 - Pinned horizontal scroller of live projects on the home page
 - Scroll animations with GSAP (ScrollTrigger + SplitText): letter-by-letter hero, the name spreading as you scroll, masked headline reveals, words lighting up as you read, and a plum circle that floods the screen
 - Native scrolling and click-to-load live previews, so the page stays smooth; fade-in reveals still work if the animation libraries don't load
-- Case studies for Little Feelings and CSS Casebook, and a first article on building the live previews
+- Case studies for Little Feelings, CSS Casebook, Leemo Cocktails and TrailPeak, and a first article on building the live previews
 - Contact form that sends real messages through FormSubmit, with an email fallback
 - Printable résumé page and one-page PDF download
 - Branded document template ([document-template.html](document-template.html)) for papers and reports: copy it, fill it in, and print to PDF in the same plum editorial style (see "Document" in [DESIGN.md](DESIGN.md))
