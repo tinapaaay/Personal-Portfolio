@@ -275,7 +275,7 @@ components:
 
 ## Overview
 
-This is a developer's portfolio, and its job is to get out of the way of the work. Every project is shown as the **real, working site** inside a browser frame, so the page around it is deliberately quiet: cream paper, one deep plum, and type doing all the emphasis. A visitor — usually a recruiter or a client skimming between tabs — should feel in the first second that this person is *careful*: nothing extra, everything aligned, and the work is the loudest thing on the screen.
+This is a developer's portfolio, and its job is to get out of the way of the work. Public projects use live browser frames and local tools use screenshots, so the page around it is deliberately quiet: cream paper, one deep plum, and type doing all the emphasis. A visitor — usually a recruiter or a client skimming between tabs — should feel in the first second that this person is *careful*: nothing extra, everything aligned, and the work is the loudest thing on the screen.
 
 The direction is **Plum Editorial**: magazine-style restraint (big confident headlines, generous space, hairline rules, uppercase captions) in a single warm plum on paper. Personality comes from two editorial gestures only — the Bodoni Moda **TINAPAY** wordmark and the scrolling word stack.
 
@@ -352,6 +352,8 @@ Borders are always 1px hairlines.
 
 **Header.** The TINAPAY wordmark left, nav links center, a MENU button on phones. The current page is underlined (`aria-current="page"`). It gains the frosted background and a hairline after scrolling.
 
+**Screenshot preview (`.project-shot`).** For local or private work, use a responsive WebP with descriptive alt text and a hairline border. Show sample data and identify it in the case study. Omit browser chrome, hover effects, live controls and private links. The case study is the only card action.
+
 **Live preview (`.live`).** A real website in a browser frame, rendered at desktop width and scaled down, with a Desktop/Mobile switch. Each site loads only when someone clicks (or taps) its cover or uses the Desktop/Mobile switch; until then the frame shows a poster image: a WebP screenshot at most 1600px wide (about 40–80 KB), never a full-size PNG. Never auto-load previews: each one is a whole website, and several running at once made scrolling lag. Previews are never animated with `clip-path` or anything else that forces a repaint of the frame.
 
 **Form field (`.field`, `input`).** No box: a hairline under the input, a label that floats up on focus, and a plum line that grows across on focus. Invalid fields turn the line and label `error`, show a short message linked with `aria-describedby`, and clear as the visitor types.
@@ -364,7 +366,7 @@ Borders are always 1px hairlines.
 
 **Recruiter actions (`.hero-actions`).** The home hero and the Contact hero each end with the two things a recruiter came for: one solid `button-sm` (View projects, or Email me) and one `text-link` (Download résumé, straight to the PDF). The home hero also states availability with the status dot ("Open to internships"). On the home hero the pair stacks vertically, so the link never lands on the plum plinth behind the portrait; on phones and tablets (960px and below) the whole block sits above the wordmark and portrait, so text never lands on the photo.
 
-**Home project slider (`.works`).** Three featured projects only, each with a one-sentence summary (what it is and what I did) and direct links: Case study → when one exists, Live site ↗ and Code ↗. The tech stack is left to the Projects page, so the text under each preview fits while the slider is pinned. Everything else lives on the Projects page, named in the closing slide.
+**Home project slider (`.works`).** Four featured projects, each with a one-sentence summary (what it is and what I did) and direct links: Case study → when one exists, Live site ↗ and Code ↗ when public. The tech stack is left to the Projects page, so the text under each preview fits while the slider is pinned. Everything else lives on the Projects page, named in the closing slide.
 
 **Article (`.post`).** Text held to 34em (about 65–75 characters a line) in `on-surface-article` ink. Code blocks (`code-block`) are plum boxes with cream text and horizontal scroll. A live preview may sit inside an article at full column width, followed by a short `body-sm` caption in `muted`.
 
@@ -382,7 +384,7 @@ Borders are always 1px hairlines.
 
 ## Do's and Don'ts
 
-- Do keep plum the only accent. Don't introduce a second brand color; a project's own colors belong inside its live preview, not around it.
+- Do keep plum the only accent. Don't introduce a second brand color; a project's own colors belong inside its preview, not around it.
 - Do use Bodoni Moda only for the TINAPAY wordmarks and the word stack. Don't set headings or text in it.
 - Do use one `.btn` per spot and make every other action a `.text-link`. Don't put two solid buttons side by side, and don't use uppercase, letter-spaced links.
 - Don't make anything react to hover unless it is a link or a button.
