@@ -638,6 +638,14 @@ h1, h2, h3 { font-weight: 400; }
   gap: var(--space-7) var(--col-gap-wide);
   align-items: start;
 }
+/* Keep the address selectable when a visitor has no email app. */
+.contact-email { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); margin-top: var(--space-4); font-size: var(--fs-sm); }
+#contact-email-address { overflow-wrap: anywhere; min-width: 0; user-select: text; }
+.contact-email .copy-email { border: 0; border-radius: 0; font-family: inherit; font-size: inherit; line-height: inherit; cursor: pointer; padding: 0; min-height: 44px; }
+.contact-email .copy-email[hidden] { display: none; }
+.copy-email-status { flex-basis: 100%; color: var(--muted); }
+.copy-email-status:empty { display: none; }
+
 .contact-aside .title { margin: var(--space-4) 0 var(--space-5); }
 .contact-aside .lead { margin-bottom: var(--space-7); }
 .form { display: grid; gap: var(--space-6); }

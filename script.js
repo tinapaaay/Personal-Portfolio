@@ -18,6 +18,7 @@
     setupHeader();
     setupMenu();
     setupForm();
+    setupCopyEmail();
     setupLive();
     setupLiveClips();
 
@@ -505,6 +506,24 @@
         say(`Sorry, that didn’t send. <a href="${mail}">Send it by email instead</a>.`);
       } finally {
         button.disabled = false;
+      }
+    });
+  }
+
+  function setupCopyEmail() {
+    const button = document.querySelector(".copy-email");
+    const address = document.getElementById("contact-email-address");
+    const status = document.querySelector(".copy-email-status");
+    if (!button || !address || !status || !navigator.clipboard?.writeText) return;
+
+    button.hidden = false;
+    button.addEventListener("click", async () => {
+      status.textContent = "";
+      try {
+        await navigator.clipboard.writeText(address.textContent.trim());
+        status.textContent = "Email copied.";
+      } catch {
+        status.textContent = "Couldn’t copy. Select the email address and copy it manually.";
       }
     });
   }
