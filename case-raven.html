@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raven — Case Study | Christine Joy Espiritu</title>
+  <meta name="description" content="How I built Raven, a local chat where Claude, Codex and Gemini can pick up the same project.">
+  <meta name="author" content="Christine Joy Espiritu">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Raven — Case Study | Christine Joy Espiritu">
+  <meta property="og:description" content="How I built Raven, a local chat where Claude, Codex and Gemini can pick up the same project.">
+  <meta property="og:url" content="https://tinapaaay.github.io/Personal-Portfolio/case-raven.html">
+  <meta property="og:image" content="https://tinapaaay.github.io/Personal-Portfolio/images/projects/raven-light.webp">
+  <meta property="og:image:width" content="1600">
+  <meta property="og:image:height" content="1000">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ece5da">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon_io/round-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="favicon_io/round-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="favicon_io/apple-touch-icon.png">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link cap" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand cap" href="index.html" aria-label="Tinapay home">Tinapay</a>
+    <nav id="site-nav" class="site-nav cap" aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html" aria-current="page">Work</a></li>
+        <li><a href="articles.html">Writing</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <p class="nav-foot cap">Christine Joy Espiritu · Portfolio ’26</p>
+    </nav>
+    <button class="menu-toggle cap" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="label">Menu</span><span class="bars" aria-hidden="true"></span>
+    </button>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="page-hero case-hero" aria-labelledby="page-title">
+      <div class="wrap">
+        <p class="cap" data-reveal><a href="projects.html">← All projects</a></p>
+        <h1 class="display" id="page-title" data-reveal>Raven.</h1>
+        <p class="lead" data-reveal>I’d plan a feature with Claude, switch to Codex to build it, then spend the first message repeating the plan. I designed Raven so Claude, Codex and Gemini could take turns in one chat on my Mac.</p>
+        <dl class="case-meta" data-reveal>
+          <div><dt class="cap">My role</dt><dd>Design and product direction, built with AI assistance</dd></div>
+          <div><dt class="cap">Built with</dt><dd>Node.js, HTML, CSS and JavaScript</dd></div>
+          <div><dt class="cap">Year</dt><dd>2026</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <figure class="wrap case-preview">
+      <div class="shot">
+        <div class="shot-bar" aria-hidden="true"></div>
+        <img class="project-shot" src="images/projects/raven-light.webp" width="1600" height="1000" alt="Claude and Codex discuss the same copy email button in one Raven chat.">
+      </div>
+      <figcaption>Raven in light mode. Both screenshots use sample conversations.</figcaption>
+    </figure>
+
+    <section class="section" aria-labelledby="memory-heading">
+      <div class="wrap case-grid">
+        <div class="spacer" aria-hidden="true"></div>
+        <div class="case-copy">
+          <h2 class="title" id="memory-heading">How do three AIs share one memory?</h2>
+          <p data-reveal>“Use sans-serif type” should carry over to every project. “The contact page is ready for review” only matters until I review it. I gave those two kinds of information different homes.</p>
+          <p data-reveal>A shared Markdown file holds preferences and decisions. After each run, Raven adds a line to a handoff log with the project, what changed and what comes next. When I switch assistants in Work mode, the next one also gets the recent conversation.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tint" aria-labelledby="permission-heading">
+      <div class="wrap case-grid">
+        <div class="spacer" aria-hidden="true"></div>
+        <div class="case-copy">
+          <h2 class="title" id="permission-heading">What if I’m away when Claude needs permission?</h2>
+          <p data-reveal>When I come back to a stopped task, I want to know what Claude tried to do and what I’d be allowing. Raven puts both in the chat, beside the reply that needs my attention.</p>
+          <p data-reveal>In this example, Claude asked to read three commits. The card explains that “Allow once and retry” lets Claude run any git log command for one reply. I can see the scope before I decide.</p>
+        </div>
+      </div>
+      <figure class="wrap case-shot">
+        <div class="shot">
+          <div class="shot-bar" aria-hidden="true"></div>
+          <img class="project-shot" src="images/projects/raven-dark.webp" width="1600" height="1000" loading="lazy" alt="Raven in dark mode showing a blocked git log request and the one-reply permission option.">
+        </div>
+      </figure>
+    </section>
+
+    <section class="section" aria-labelledby="design-heading">
+      <div class="wrap case-grid">
+        <div class="spacer" aria-hidden="true"></div>
+        <div class="case-copy">
+          <h2 class="title" id="design-heading">Why did I replace Switchboard with Paper Desk?</h2>
+          <p data-reveal>The first version, Switchboard, was always dark. I wanted Raven to follow my Mac’s appearance and leave more room for the conversation.</p>
+          <p data-reveal>Paper Desk pairs a warm light background with a near-black night theme. I moved the extra controls behind one menu beside Send. I documented the colors and type in DESIGN.md so each assistant could follow the same rules when changing the interface.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tint" aria-labelledby="quick-heading">
+      <div class="wrap case-grid">
+        <div class="spacer" aria-hidden="true"></div>
+        <div class="case-copy">
+          <h2 class="title" id="quick-heading">How much context does a quick question need?</h2>
+          <p data-reveal>If I ask what a CSS property does, Claude can answer without reading my project. Quick question sends just the question and any attachments, leaving out chat history, shared memory and project tools.</p>
+          <p data-reveal>In a four-run test on my Mac, I asked Claude the same simple question twice in each mode. Work used 27,576 tokens per answer and Quick used 700. That comparison covers one question. For a task that depends on earlier decisions, I still use Work.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="learned-heading">
+      <div class="wrap case-grid">
+        <div class="spacer" aria-hidden="true"></div>
+        <div class="case-copy">
+          <h2 class="title" id="learned-heading">What I learned</h2>
+          <p data-reveal>I started by trying to save myself the trouble of repeating a plan. The harder decision was what to leave out. A preference can last for months, a handoff can go stale by tomorrow, and permission to run a command might only make sense for one reply.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing dark" aria-labelledby="closing-heading">
+      <div class="wrap closing-grid">
+        <h2 class="display" id="closing-heading" data-reveal>Next up, Leemo Cocktails.</h2>
+        <div class="closing-side" data-reveal style="--d: 0.15s">
+          <p class="lead">A cocktail bar landing page where the scroll tells the story.</p>
+          <a class="btn cap" href="case-leemo-cocktails.html">Read the case study <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top cap">
+        <p>© 2026 Christine Joy Espiritu</p>
+        <ul class="footer-links">
+          <li><a href="resume.html">Résumé</a></li>
+          <li><a href="https://www.linkedin.com/in/tinapay/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/tinapaaay" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.instagram.com/_tina_pay/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com/01eyojenitsirhc/" target="_blank" rel="noopener">Facebook</a></li>
+        </ul>
+        <a class="to-top" href="#top">Back to top ↑</a>
+      </div>
+      <p class="footer-word" aria-hidden="true">TINAPAY</p>
+    </div>
+  </footer>
+</body>
+</html>

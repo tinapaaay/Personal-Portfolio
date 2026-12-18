@@ -591,7 +591,7 @@ h1, h2, h3 { font-weight: 400; }
   padding: clamp(3rem, 8vh, 5rem) 0;
   border-top: 1px solid var(--line);
 }
-.feature:nth-child(odd) .live { order: 2; }
+.feature:nth-child(odd) :is(.live, .shot) { order: 2; }
 .feature-links { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-6); margin-top: var(--space-3); }
 .feature-body { display: flex; flex-direction: column; gap: var(--space-4); align-items: flex-start; }
 .feature-body .kind { color: var(--plum-soft); }
@@ -756,7 +756,7 @@ h1, h2, h3 { font-weight: 400; }
   .sec-head, .intro-grid, .page-hero-grid { grid-template-columns: 1fr; }
   .skill { grid-template-columns: 1fr; }
   .closing-grid, .split, .contact-grid, .feature { grid-template-columns: 1fr; }
-  .feature:nth-child(odd) .live { order: 0; }
+  .feature:nth-child(odd) :is(.live, .shot) { order: 0; }
   .row { grid-template-columns: 1fr 1.4fr; }
   .row p { grid-column: 2; }
   .index-row { grid-template-columns: 1fr auto; }
@@ -1014,9 +1014,6 @@ h1, h2, h3 { font-weight: 400; }
   .works-progress { display: none; }
   .live-modes { display: none; }
 }
-@media (max-width: 720px) {
-  .live-screen { aspect-ratio: 4 / 5; }
-}
 
 /* Sans headings read better a touch heavier and tighter */
 .skill h3, .cert h3, .row h3, .feature-body h3, .index-row h3, .index-row h2, .work-slide-info h3, .intro-statement, .quote blockquote, .social-row {
@@ -1053,6 +1050,26 @@ h1, h2, h3 { font-weight: 400; }
 .case-meta a { border-bottom: 1px solid var(--line); }
 .case-meta a:hover { color: var(--plum); border-color: var(--plum); }
 .case-preview { padding-bottom: clamp(4rem, 10vh, 7rem); }
+/* Screenshot card: the live frame's shape for work that isn't online */
+.shot {
+  margin: 0;
+  background: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-shadow: var(--shadow-deep);
+}
+/* An empty bar, the same height as .live-bar, so titles line up */
+.shot-bar { padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--line); }
+.shot-bar::before { content: ""; display: block; height: 28px; }
+.shot .project-shot { display: block; width: 100%; aspect-ratio: 16 / 10; height: auto; object-fit: cover; object-position: 50% 100%; }
+@media (max-width: 720px) {
+  .live-screen, .shot .project-shot { aspect-ratio: 4 / 5; }
+}
+.case-preview .shot, .case-shot .shot { max-width: 1000px; margin-inline: auto; }
+.case-preview .shot .project-shot, .case-shot .shot .project-shot { aspect-ratio: 16 / 10; object-position: 50% 0; }
+.case-preview figcaption { max-width: 1000px; margin: var(--space-4) auto 0; color: var(--ink-soft); font-size: var(--fs-sm); }
+.case-shot { margin-top: var(--space-7); }
 .case-preview .live { max-width: 1200px; margin: 0 auto; }
 .case-preview .live-screen { aspect-ratio: 16 / 9.4; }
 .case-preview .live-note { max-width: 1200px; margin: var(--space-4) auto 0; }
@@ -1215,6 +1232,7 @@ a.index-row .soon { color: var(--plum); }
 /* preview "open" button: easier to tap on touch screens */
 @media (pointer: coarse) {
   .live-open { width: 40px; height: 40px; }
+  .shot-bar::before { height: 40px; }
 }
 
 /* writing page: what's coming, said quietly */
