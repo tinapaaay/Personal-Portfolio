@@ -1014,9 +1014,6 @@ h1, h2, h3 { font-weight: 400; }
   .works-progress { display: none; }
   .live-modes { display: none; }
 }
-@media (max-width: 720px) {
-  .live-screen, .shot .project-shot { aspect-ratio: 4 / 5; }
-}
 
 /* Sans headings read better a touch heavier and tighter */
 .skill h3, .cert h3, .row h3, .feature-body h3, .index-row h3, .index-row h2, .work-slide-info h3, .intro-statement, .quote blockquote, .social-row {
@@ -1066,6 +1063,9 @@ h1, h2, h3 { font-weight: 400; }
 .shot-bar { padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--line); }
 .shot-bar::before { content: ""; display: block; height: 28px; }
 .shot .project-shot { display: block; width: 100%; aspect-ratio: 16 / 10; height: auto; object-fit: cover; object-position: 50% 100%; }
+@media (max-width: 720px) {
+  .live-screen, .shot .project-shot { aspect-ratio: 4 / 5; }
+}
 .case-preview .shot, .case-shot .shot { max-width: 1000px; margin-inline: auto; }
 .case-preview .shot .project-shot, .case-shot .shot .project-shot { aspect-ratio: 16 / 10; object-position: 50% 0; }
 .case-preview figcaption { max-width: 1000px; margin: var(--space-4) auto 0; color: var(--ink-soft); font-size: var(--fs-sm); }
