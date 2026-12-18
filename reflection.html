@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reflection: CS Expo and DevDay 2026 | Christine Joy Espiritu</title>
+  <meta name="author" content="Christine Joy Espiritu">
+  <!-- A working template, not a portfolio page: keep it out of search results. -->
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/x-icon" href="favicon_io/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <!--
+    Plum Editorial: Document. A printable A4 template for papers, reports and reflections.
+    How to use it:
+      1. Copy this file, then replace the header details, title, lead and sections.
+      2. Open it in Chrome and print to PDF (A4, margins "Default", headers and footers off),
+         or run headless Chrome:
+         "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new \
+           --no-pdf-header-footer --virtual-time-budget=8000 \
+           --print-to-pdf="out.pdf" "file://$PWD/my-document.html"
+      3. Change the footer text in @page below to match the document.
+    Like resume.html it does not load styles.css, so it repeats the core tokens from DESIGN.md by value.
+  -->
+  <style>
+    :root {
+      --plum: #3d1426;        /* colors.primary */
+      --plum-2: #7a4459;      /* colors.secondary */
+      --cream: #ece5da;       /* colors.neutral */
+      --ink: #2a161f;         /* colors.on-surface */
+      --ink-article: #3b2a32; /* colors.on-surface-article */
+      --muted: #5f4b54;       /* colors.muted */
+      --line: rgba(61, 20, 38, 0.18); /* colors.line */
+    }
+    @page {
+      size: A4;
+      margin: 20mm 30mm 18mm; /* a 150mm text column keeps lines near 75 characters */
+      @bottom-left { content: "Christine Joy Espiritu · Reflection: CS Expo and DevDay 2026"; font: 500 7.5pt/1 Manrope, sans-serif; letter-spacing: 0.2em; text-transform: uppercase; color: #5f4b54; }
+      @bottom-right { content: counter(page) " / " counter(pages); font: 500 7.5pt/1 Manrope, sans-serif; letter-spacing: 0.2em; color: #5f4b54; }
+    }
+    @page :first { @bottom-left { content: none; } }
+    * { box-sizing: border-box; }
+    html { background: var(--cream); }
+    body { margin: 0; font-family: Manrope, system-ui, sans-serif; font-size: 11pt; line-height: 1.65; color: var(--ink-article); -webkit-font-smoothing: antialiased; }
+
+    /* Screen only: the paper sheet and toolbar, matching resume.html. */
+    .sheet { max-width: 210mm; min-height: 297mm; margin: 24px auto; padding: 20mm 30mm; background: #fffdf9; box-shadow: 0 30px 60px -30px rgba(42, 15, 27, 0.35); }
+    .toolbar { max-width: 210mm; margin: 24px auto 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 0 4px; font-size: 13px; }
+    .toolbar a { color: var(--plum); }
+    .toolbar .btn { border: 0; cursor: pointer; background: var(--plum); color: var(--cream); padding: 13px 20px; border-radius: 999px; font: 500 12px/1 Manrope, sans-serif; letter-spacing: 0.2em; text-transform: uppercase; }
+    .toolbar .btn:focus-visible, .toolbar a:focus-visible { outline: 1.5px solid var(--plum); outline-offset: 4px; }
+
+    /* The document. */
+    .doc-header { display: grid; grid-template-columns: 1fr auto; gap: 8px 24px; align-items: end; padding-bottom: 6mm; border-bottom: 2px solid var(--plum); }
+    .who { margin: 0; font-family: "Plus Jakarta Sans", sans-serif; font-size: 13pt; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
+    .wordmark { display: block; margin-bottom: 4px; font-family: "Bodoni Moda", serif; font-weight: 500; font-size: 13pt; letter-spacing: 0.14em; color: var(--plum); }
+    .meta { margin: 0; padding: 0; list-style: none; text-align: right; font-size: 8.5pt; line-height: 1.6; color: var(--muted); }
+    .label { margin: 9mm 0 2mm; font-size: 7.5pt; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--plum-2); }
+    h1 { margin: 0 0 3mm; font-family: "Plus Jakarta Sans", sans-serif; font-size: 26pt; font-weight: 500; line-height: 1.05; letter-spacing: -0.035em; color: var(--ink); }
+    h1 em { font-style: italic; color: var(--plum); padding-right: 0.1em; }
+    .lead { margin: 0 0 4mm; max-width: 34em; font-size: 11.5pt; line-height: 1.6; color: var(--muted); }
+    h2 { margin: 7mm 0 2mm; padding-top: 4mm; border-top: 1px solid var(--line); font-family: "Plus Jakarta Sans", sans-serif; font-size: 14pt; font-weight: 500; line-height: 1.15; letter-spacing: -0.025em; color: var(--ink); break-after: avoid; }
+    p { margin: 0 0 3mm; orphans: 3; widows: 3; }
+    p b { font-weight: 600; color: var(--ink); }
+    ul.list { margin: 0 0 3mm; padding-left: 5mm; }
+    ul.list li { margin-bottom: 1mm; }
+    .nowrap { white-space: nowrap; } /* URLs and other things that must not break across lines */
+
+    @media print {
+      html, body { background: #fff; }
+      .toolbar { display: none; }
+      .sheet { margin: 0; padding: 0; max-width: none; min-height: 0; box-shadow: none; background: none; }
+    }
+    @media (max-width: 720px) {
+      .sheet { margin: 12px; padding: 20px; min-height: 0; }
+      .doc-header { grid-template-columns: 1fr; }
+      .meta { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span></span>
+    <button class="btn" type="button" onclick="window.print()">Print or save PDF</button>
+  </div>
+
+  <main class="sheet">
+<header class="doc-header">
+  <p class="who"><span class="wordmark">TINAPAY</span>Christine Joy Espiritu</p>
+  <ul class="meta">
+    <li>Summative Assessment 4: Reflection Activity</li>
+    <li>CS Expo and DevDay 2026 · Dev Team</li>
+    <li>November 24, 2026</li>
+  </ul>
+</header>
+
+<p class="label">Reflection paper</p>
+<h1>What building for <em>CS Expo</em> taught me</h1>
+<p class="lead">My contributions to the Dev Team, the challenges along the way, and what I am taking into my internship and beyond.</p>
+
+<h2>Introduction</h2>
+<p>CS Expo and DevDay 2026 were four days of thesis presentations, talks, awards across many categories, and sponsors who were open to taking interns. For me, the events started weeks before the first day, because I was part of the Dev Team that built the official event website, <span class="nowrap">fit-cs-expo.vercel.app</span>. Looking back, what I gained was less about winning anything and more about how I work with a team, how I handle my work not going the way I planned, and what kind of person I want to be in this field.</p>
+
+<h2>Committee Assignment</h2>
+<p>I was assigned to the Dev Team, the committee that designed, built and tested the CS Expo website. The team was split into squads, and every task was a GitHub issue with a clear problem, proposed solution and acceptance criteria. Before a pull request could be accepted, it had to pass formatting, linting, type checks, the build and the automated tests.</p>
+<p>I worked under two squads. In Squad 7, QA and Documentation, I was assigned issue #129, which asked for automatic accessibility checks on every public page of the site. In Squad 2, Event Site, I was assigned issue #97, which asked for hover and stamp interactions on the DevDay session tickets. My responsibility was to finish each issue to the team's standard: working code, tests that prove it works, before-and-after screenshots, and documentation so others could run and maintain it.</p>
+
+<h2>Individual Contribution</h2>
+<p><b>Accessibility checks for the whole site (issue #129, pull request #188).</b> Before my work, nothing checked whether the public pages followed the WCAG 2.2 AA accessibility standard that our requirements asked for. I wrote a Playwright test that runs axe, an accessibility scanner, on all 17 public routes, including the home, schedule, DevDay, projects, partners and registration pages. Each page is checked on a phone width (390px) and a desktop width (1440px), and once more with reduced motion turned on, for a total of 51 scans. I also added a browser job to the team's GitHub Actions pipeline, so any new accessibility problem would make the check fail before it reached the live site. Then I documented how to run the tests locally in the team's accessibility guide.</p>
+<p>Turning on these tests exposed a real problem. The secondary text on the cream ticket cards had a contrast ratio of only 1.53:1, which is very hard to read, while WCAG AA requires at least 4.5:1. I changed it to an existing color in our design tokens, raising the contrast to 5.94:1. I also fixed three older tests that broke once the browser suite ran in CI. In the end, all 51 accessibility scans passed, along with 186 browser tests and 518 unit tests.</p>
+<p><b>DevDay ticket interactions (issue #97, pull request #189).</b> I turned each DevDay session into a ticket with a time and room stub, a perforation “punch” effect on hover and a one-time stamp animation. I made sure keyboard users get the same feedback as mouse users, that the animation stops for people who turn on reduced motion, and that only CSS was used, with no new libraries. I backed it with 24 Playwright checks at 390px, 1440px and 1920px, plus screenshots at each size.</p>
+<p>Outside the committee, I also made the AVP for my thesis group's project, BugSpace for Jira Cloud, which we showed during the Expo presentations.</p>
+
+<h2>Challenges and Teamwork</h2>
+<p>The hardest part was that neither of my pull requests was merged, and I want to be honest about why. On the same day I submitted the DevDay tickets, the team decided to move every section page to a bento grid layout so the whole site would look consistent. Issue #97 had been written before that redesign, so my ticket layout no longer fit, and a teammate rebuilt DevDay as a bento in pull request #190. Our lead closed my pull request in favor of it, but wrote that my keyboard, reduced-motion and accessibility work were “exactly the standard we want across the site” and that those patterns would carry over into the new version.</p>
+<p>At first it felt like wasted effort. Thinking about it more, I understood that the team made the right call: one consistent design matters more than one person's feature. What I take from it is to check with the squad before I start building, especially when an issue is a few weeks old, because the plan may have changed.</p>
+<p>My accessibility pull request had a different problem. It passed all four CI checks and had no conflicts, but it was never reviewed before the events, so the checks are still not part of the live site. In a team where everyone is rushing to finish features before launch, testing and QA work is easy to push aside. Next time I would ask a specific reviewer early and explain what the change protects, instead of waiting for someone to pick it up.</p>
+
+<h2>Key Learnings</h2>
+<p><b>Technical skills.</b> I learned how to write automated browser tests with Playwright, how to scan pages with axe, and how to add a job to a CI pipeline so problems are caught automatically. I also learned what contrast ratio means and why it matters. Text that looks fine to me can be unreadable for someone with low vision, and a test can catch that every time instead of relying on someone noticing.</p>
+<p><b>Working in a real team codebase.</b> This was the first time I worked the way a software team does: issues, branches, pull requests, required checks and before-and-after proof. I learned that a pull request is not done when the code works. It is done when someone else can review it, trust it and maintain it.</p>
+<p><b>A talk that stayed with me.</b> One DevDay speaker said she was never among the best and never had the leadership titles. She focused on making friends instead of chasing awards, and I related to that, because my focus during college has also been on other things. When she was looking for an internship, she applied to every company she could. I did the same thing. She said there will be at least someone who will accept you, and when that opportunity comes, grab it. She also told everyone to always stay curious. I agree with that most of all. Curiosity makes everything more interesting and fun to learn, and it helps you realize what really matters most to you.</p>
+<p>With so many theses being awarded across different categories and sponsors looking for interns, it would have been easy to measure myself only by awards. Her talk reminded me that being open, curious and willing to try is also a way to move forward.</p>
+
+<h2>Personal and Professional Growth</h2>
+<p>If I grade myself honestly, my technical work was strong. It was tested, documented and praised by our lead. My weak point was communication: I built first and checked the team's direction later, and I waited for a review instead of asking for one. Those are the things I want to improve.</p>
+<p>In my future projects and internship, I will confirm the plan with my team before starting a task, especially an older one. I will ask for reviews early and explain why my change matters. I will keep accessibility and testing as part of my normal work, not an extra step at the end. And I will keep applying to opportunities even when I am not the most awarded, and grab the ones that come.</p>
+<p>CS Expo and DevDay showed me that a contribution still counts even when it does not end up on the final product. The skills, the feedback and the way of working stay with me. Most of all, I want to stay curious, because that is what keeps me learning and helps me find what matters most to me.</p>
+
+</main>
+</body>
+</html>
