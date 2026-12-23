@@ -30,6 +30,7 @@ When you add a page, add its URL to `sitemap.xml` (leave out `noindex` pages). `
 - [`case-raven.html`](../case-raven.html)
 - [`case-trailpeak.html`](../case-trailpeak.html)
 - [`contact.html`](../contact.html)
+- [`services.html`](../services.html): offers, starting prices and terms
 - [`document-template.html`](../document-template.html)
 - [`index.html`](../index.html)
 - [`projects.html`](../projects.html)
