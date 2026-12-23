@@ -365,6 +365,8 @@ Borders are always 1px hairlines.
 
 **Project entry (`.feature`).** Category label (`category-label`), title, one short line, up to four tools, then one small button and plain text links.
 
+**More rows (`.more-rows`).** A native `<details>` that keeps the smaller studies on the Projects page out of the way. The summary is set like a text link (sentence case, weight 500, 44px tall, plum on hover) and ends in + when closed, − when open. The rows inside are ordinary index rows without reveal animation, so they show as soon as it opens.
+
 **Word stack.** Four words in Bodoni Moda; the filled, italic one follows the scroll, the rest are outlined.
 
 **Recruiter actions (`.hero-actions`).** The home hero and the Contact hero each end with the two things a recruiter came for: one solid `button-sm` (View projects, or Email me) and one `text-link` (Download résumé, straight to the PDF). The home hero also states availability with the status dot ("Open to internships"). On the home hero the pair stacks vertically, so the link never lands on the plum plinth behind the portrait; on phones and tablets (960px and below) the whole block sits above the wordmark and portrait, so text never lands on the photo.

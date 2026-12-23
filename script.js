@@ -328,6 +328,7 @@
 
     // Recalculate after images and live frames settle.
     window.addEventListener("load", () => ScrollTrigger.refresh());
+    document.querySelectorAll(".more-rows").forEach((el) => el.addEventListener("toggle", () => ScrollTrigger.refresh()));
   }
 
   /* =========================================================
