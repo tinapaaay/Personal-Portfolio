@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BugSpace — Case Study | Christine Joy Espiritu</title>
+  <meta name="description" content="How our thesis team built and tested BugSpace, a Chrome extension that suggests possible duplicate bug reports in Jira Cloud.">
+  <meta name="author" content="Christine Joy Espiritu">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="BugSpace — Case Study | Christine Joy Espiritu">
+  <meta property="og:description" content="How our thesis team built and tested BugSpace, a Chrome extension that suggests possible duplicate bug reports in Jira Cloud.">
+  <meta property="og:url" content="https://tinapaaay.github.io/Personal-Portfolio/case-bugspace.html">
+  <meta property="og:image" content="https://tinapaaay.github.io/Personal-Portfolio/images/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ece5da">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon_io/round-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="favicon_io/round-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="favicon_io/apple-touch-icon.png">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link cap" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand cap" href="index.html" aria-label="Tinapay home">Tinapay</a>
+    <nav id="site-nav" class="site-nav cap" aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html" aria-current="page">Work</a></li>
+        <li><a href="articles.html">Writing</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <p class="nav-foot cap">Christine Joy Espiritu · Portfolio ’26</p>
+    </nav>
+    <button class="menu-toggle cap" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="label">Menu</span><span class="bars" aria-hidden="true"></span>
+    </button>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="page-hero case-hero" aria-labelledby="page-title">
+      <div class="wrap">
+        <p class="cap" data-reveal><a href="projects.html">← All projects</a></p>
+        <h1 class="display" id="page-title" data-reveal>BugSpace.</h1>
+        <p class="lead" data-reveal>Two testers can report the same bug in completely different words. For our thesis, four of us built a Chrome extension that suggests possible duplicates while you write a report in Jira.</p>
+        <dl class="case-meta" data-reveal>
+          <div><dt class="cap">Type</dt><dd>Undergraduate thesis, team NEXUS</dd></div>
+          <div><dt class="cap">My role</dt><dd>Collected the first dataset, co-wrote every chapter, made the project video</dd></div>
+          <div><dt class="cap">Year</dt><dd>2026</dd></div>
+          <div><dt class="cap">Links</dt><dd><a href="https://chromewebstore.google.com/detail/bugspace-for-jira-cloud/gmfopfjaabfmicdmeaojaiakjfbgcogn" target="_blank" rel="noopener">Chrome Web Store ↗</a></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section tint" aria-labelledby="data-heading">
+      <div class="wrap case-grid">
+        <div class="spacer" aria-hidden="true"></div>
+        <div class="case-copy">
+          <h2 class="title" id="data-heading">Where do you find real duplicate bugs?</h2>
+          <p data-reveal>To test the idea, we needed bug reports that people had already marked as duplicates. I went looking first and collected 1,500 bug reports.</p>
+          <p data-reveal>We wanted fuller reports, with details like the affected component, but the API didn’t return them. A teammate tried another pull and got much the same result. That second set is the one we used.</p>
+          <p data-reveal>The reports came from public Jira projects, including Cassandra, Hadoop and Spark. Their issue links show which reports are duplicates, so we had real answers to check against. The final set had 600 labeled pairs: 200 duplicates and 400 that weren’t.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="how-heading">
+      <div class="wrap case-grid">
+        <div class="spacer" aria-hidden="true"></div>
+        <div class="case-copy">
+          <h2 class="title" id="how-heading">Four ways to compare two reports.</h2>
+          <p data-reveal>BugSpace looks at a pair of reports from different angles, then combines the results into one score.</p>
+          <ul class="case-list" data-reveal>
+            <li><b>Shared words.</b> BM25 finds matching keywords and error messages.</li>
+            <li><b>Shared meaning.</b> SBERT catches the same problem described in different words.</li>
+            <li><b>Text in screenshots.</b> OCR reads error messages inside images.</li>
+            <li><b>Similar screenshots.</b> CLIP compares how the images look.</li>
+          </ul>
+          <p data-reveal>The extension only suggests. Regular users can request a merge, and an admin or manager approves it. The original reports are kept, and a merge can be undone.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tint" aria-labelledby="results-heading">
+      <div class="wrap case-grid">
+        <div class="spacer" aria-hidden="true"></div>
+        <div class="case-copy">
+          <h2 class="title" id="results-heading">Did it help?</h2>
+          <p data-reveal>Sixty people with Jira or software testing experience checked for duplicates by hand and with BugSpace. The average time dropped from 17.20 to 11.82 minutes, about 31% less. Fifty-six of the 60 were faster with it.</p>
+          <p data-reveal>On 35 report pairs the model hadn’t seen, it was right 80% of the time. When it called a pair a duplicate, it was right about 91% of the time.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="limits-heading">
+      <div class="wrap case-grid">
+        <div class="spacer" aria-hidden="true"></div>
+        <div class="case-copy">
+          <h2 class="title" id="limits-heading">What the numbers don’t prove.</h2>
+          <p data-reveal>Thirty-five pairs is a small test, so the results may not hold for every Jira project. Many reports were also missing their screenshots, which left little to judge the image comparison on.</p>
+          <p data-reveal>We measured how fast people were, but not whether each person picked the right duplicate. We can say BugSpace saved time. We can’t say it made people more accurate.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tint" aria-labelledby="next-heading">
+      <div class="wrap case-grid">
+        <div class="spacer" aria-hidden="true"></div>
+        <div class="case-copy">
+          <h2 class="title" id="next-heading">What we’d improve next</h2>
+          <p data-reveal>The thesis recommends testing with a larger and more varied dataset, and checking each person’s answers against an answer key.</p>
+          <p data-reveal>It also recommends showing why a report was suggested, such as the matching words or fields, so people don’t have to trust a score on its own.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing dark" aria-labelledby="closing-heading">
+      <div class="wrap closing-grid">
+        <h2 class="display" id="closing-heading" data-reveal>Next up, CS Expo.</h2>
+        <div class="closing-side" data-reveal style="--d: 0.15s">
+          <p class="lead">Accessibility checks for an event website’s 17 public pages.</p>
+          <a class="btn cap" href="case-cs-expo.html">Read the case study <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top cap">
+        <p>© 2026 Christine Joy Espiritu</p>
+        <ul class="footer-links">
+          <li><a href="resume.html">Résumé</a></li>
+          <li><a href="https://www.linkedin.com/in/tinapay/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/tinapaaay" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.instagram.com/_tina_pay/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com/01eyojenitsirhc/" target="_blank" rel="noopener">Facebook</a></li>
+        </ul>
+        <a class="to-top" href="#top">Back to top ↑</a>
+      </div>
+      <p class="footer-word" aria-hidden="true">TINAPAY</p>
+    </div>
+  </footer>
+</body>
+</html>

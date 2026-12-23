@@ -21,6 +21,7 @@ When you add a page, add its URL to `sitemap.xml` (leave out `noindex` pages). `
 - [`article-contrast.html`](../article-contrast.html)
 - [`article-live-previews.html`](../article-live-previews.html)
 - [`articles.html`](../articles.html)
+- [`case-bugspace.html`](../case-bugspace.html)
 - [`case-cs-expo.html`](../case-cs-expo.html)
 - [`case-css-casebook.html`](../case-css-casebook.html)
 - [`case-kongbu.html`](../case-kongbu.html)
