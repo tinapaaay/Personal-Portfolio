@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CS Expo — Case Study | Christine Joy Espiritu</title>
+  <meta name="description" content="How I wrote accessibility checks for the CS Expo 2026 event website, and what I learned when the work wasn’t merged.">
+  <meta name="author" content="Christine Joy Espiritu">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="CS Expo — Case Study | Christine Joy Espiritu">
+  <meta property="og:description" content="How I wrote accessibility checks for the CS Expo 2026 event website, and what I learned when the work wasn’t merged.">
+  <meta property="og:url" content="https://tinapaaay.github.io/Personal-Portfolio/case-cs-expo.html">
+  <meta property="og:image" content="https://tinapaaay.github.io/Personal-Portfolio/images/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ece5da">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon_io/round-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="favicon_io/round-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="favicon_io/apple-touch-icon.png">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link cap" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand cap" href="index.html" aria-label="Tinapay home">Tinapay</a>
+    <nav id="site-nav" class="site-nav cap" aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html" aria-current="page">Work</a></li>
+        <li><a href="articles.html">Writing</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <p class="nav-foot cap">Christine Joy Espiritu · Portfolio ’26</p>
+    </nav>
+    <button class="menu-toggle cap" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="label">Menu</span><span class="bars" aria-hidden="true"></span>
+    </button>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="page-hero case-hero" aria-labelledby="page-title">
+      <div class="wrap">
+        <p class="cap" data-reveal><a href="projects.html">← All projects</a></p>
+        <h1 class="display" id="page-title" data-reveal>CS Expo.</h1>
+        <p class="lead" data-reveal>I joined the Dev Team behind the CS Expo and DevDay 2026 website. I wrote accessibility checks for its 17 public pages and fixed text that was too faint to read.</p>
+        <dl class="case-meta" data-reveal>
+          <div><dt class="cap">Type</dt><dd>Event website, built by a student team</dd></div>
+          <div><dt class="cap">My role</dt><dd>Accessibility tests and ticket interactions</dd></div>
+          <div><dt class="cap">When</dt><dd>2026</dd></div>
+          <div><dt class="cap">Status</dt><dd>Two pull requests, not merged</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section tint" aria-labelledby="scan-heading">
+      <div class="wrap case-grid">
+        <div class="spacer" aria-hidden="true"></div>
+        <div class="case-copy">
+          <h2 class="title" id="scan-heading">What would catch an unreadable page?</h2>
+          <p data-reveal>The team’s requirements asked for WCAG 2.2 AA, but nothing checked whether the public pages met it. I wrote a Playwright test that runs axe, an accessibility scanner, on every public route.</p>
+          <p data-reveal>Each of the 17 pages is scanned at phone width, at desktop width, and once more with reduced motion turned on. That makes 51 scans. I added them to GitHub Actions so a new problem would fail the check before reaching the live site, and wrote down how to run them locally.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="contrast-heading">
+      <div class="wrap case-grid">
+        <div class="spacer" aria-hidden="true"></div>
+        <div class="case-copy">
+          <h2 class="title" id="contrast-heading">The tests found faint text.</h2>
+          <p data-reveal>The secondary text on the cream ticket cards had a contrast ratio of 1.53:1. WCAG AA asks for at least 4.5:1. I switched it to a color already in the team’s design tokens, which brought it to 5.94:1.</p>
+          <p data-reveal>Running the browser suite in CI also broke three older tests, so I fixed those too. By the end, all 51 scans passed, along with 186 browser tests and 518 unit tests.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tint" aria-labelledby="tickets-heading">
+      <div class="wrap case-grid">
+        <div class="spacer" aria-hidden="true"></div>
+        <div class="case-copy">
+          <h2 class="title" id="tickets-heading">Tickets that work without a mouse.</h2>
+          <p data-reveal>My second task turned each DevDay session into a ticket, with a perforation “punch” on hover and a one-time stamp animation.</p>
+          <p data-reveal>Keyboard users get the same feedback as mouse users, and the animation stops for anyone who turns on reduced motion. I used only CSS and backed it with 24 Playwright checks at three screen sizes.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="merge-heading">
+      <div class="wrap case-grid">
+        <div class="spacer" aria-hidden="true"></div>
+        <div class="case-copy">
+          <h2 class="title" id="merge-heading">Why wasn’t it merged?</h2>
+          <p data-reveal>On the day I submitted the tickets, the team moved every section page to a bento grid so the site would look consistent. My layout no longer fit, and a teammate rebuilt the page. I think that was the right call: one consistent design matters more than one person’s feature.</p>
+          <p data-reveal>The accessibility pull request passed its checks and had no conflicts, but nobody reviewed it before the event. Those checks are not part of the live site.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section tint" aria-labelledby="learned-heading">
+      <div class="wrap case-grid">
+        <div class="spacer" aria-hidden="true"></div>
+        <div class="case-copy">
+          <h2 class="title" id="learned-heading">What I’d do differently</h2>
+          <p data-reveal>I built first and checked the team’s direction later. Now I’d confirm the plan before starting, especially when an issue is a few weeks old.</p>
+          <p data-reveal>I’d also ask a specific person for a review early and explain what the change protects, instead of waiting for someone to pick it up.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing dark" aria-labelledby="closing-heading">
+      <div class="wrap closing-grid">
+        <h2 class="display" id="closing-heading" data-reveal>Next up, TrailPeak.</h2>
+        <div class="closing-side" data-reveal style="--d: 0.15s">
+          <p class="lead">A hike booking app designed so the same seat can’t be sold twice.</p>
+          <a class="btn cap" href="case-trailpeak.html">Read the case study <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top cap">
+        <p>© 2026 Christine Joy Espiritu</p>
+        <ul class="footer-links">
+          <li><a href="resume.html">Résumé</a></li>
+          <li><a href="https://www.linkedin.com/in/tinapay/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/tinapaaay" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.instagram.com/_tina_pay/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com/01eyojenitsirhc/" target="_blank" rel="noopener">Facebook</a></li>
+        </ul>
+        <a class="to-top" href="#top">Back to top ↑</a>
+      </div>
+      <p class="footer-word" aria-hidden="true">TINAPAY</p>
+    </div>
+  </footer>
+</body>
+</html>

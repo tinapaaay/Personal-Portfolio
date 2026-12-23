@@ -47,13 +47,14 @@
       html, body { background: #fff; }
       body { font-size: 10.4pt; line-height: 1.2; }
       .sheet { margin: 0; box-shadow: none; max-width: none; min-height: 0; padding: 9mm 13mm 7mm; }
-      h2 { margin: 3mm 0 1.2mm; font-size: 12pt; }
-      .entry { margin-bottom: 1.2mm; }
+      h2 { margin: 2.3mm 0 1mm; font-size: 12pt; }
+      .entry { margin-bottom: 0.9mm; }
       @page { size: A4; margin: 0; }
     }
     @media (max-width: 720px) {
       .sheet { margin: 0; padding: 20px; min-height: 0; }
       .row, .cols { display: block; }
+      .row .r { display: block; white-space: normal; overflow-wrap: anywhere; }
     }
       .toolbar { max-width: 210mm; margin: 24px auto 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 0 4px; font: 13px/1.4 system-ui, -apple-system, sans-serif; }
     .toolbar a { color: #3d1426; }
@@ -73,7 +74,6 @@
         <h1>CHRISTINE JOY ESPIRITU</h1>
         <p class="role">Computer Science Student · Frontend-Focused Developer</p>
         <p class="contact">
-          <a href="tel:+639052591781">+63 905 259 1781</a>
           <a href="mailto:01eyojenitsirhc@gmail.com">01eyojenitsirhc@gmail.com</a>
           <a href="https://tinapaaay.github.io/Personal-Portfolio/">tinapaaay.github.io/Personal-Portfolio</a>
           <a href="https://www.linkedin.com/in/tinapay/">linkedin.com/in/tinapay</a>
@@ -111,6 +111,14 @@
       <ul><li>Built lessons, practice exams and mistake review in React and TypeScript, with 214 unit tests and browser tests; deploys automatically through GitHub Actions.</li></ul>
     </div>
     <div class="entry">
+      <div class="row"><span><span class="b">CS Expo and DevDay 2026</span> · <span class="i">Event website, Dev Team</span></span><a class="r" href="https://tinapaaay.github.io/Personal-Portfolio/case-cs-expo.html">See case study</a></div>
+      <ul><li>Wrote Playwright and axe accessibility checks for 17 public pages and raised failing text contrast from 1.53:1 to 5.94:1 (pull request passed CI; not merged before the event).</li></ul>
+    </div>
+    <div class="entry">
+      <div class="row"><span><span class="b">Raven</span> · <span class="i">Local AI workspace, personal tool</span></span><a class="r" href="https://tinapaaay.github.io/Personal-Portfolio/case-raven.html">See case study</a></div>
+      <ul><li>Designed a Node.js app where Claude, Codex and Gemini share one chat and project memory; built with AI assistance.</li></ul>
+    </div>
+    <div class="entry">
       <div class="row"><span><span class="b">Little Feelings</span> and <span class="b">CSS Casebook</span> · <span class="i">Web apps</span></span><a class="r" href="https://tinapaaay.github.io/Personal-Portfolio/projects.html">See portfolio</a></div>
       <ul><li>A journal with private accounts on Node.js and SQLite (hashed passwords, CSRF protection, tests in CI), and a platform of 48 CSS debugging cases with a live editor.</li></ul>
     </div>
@@ -125,21 +133,18 @@
 
     <h2>Professional Experience</h2>
     <div class="entry">
-      <div class="row"><span class="b">Live Host</span><span class="r">Feb 2026 – Present</span></div>
-      <p class="i">Nexplay</p>
+      <div class="row"><span><span class="b">Live Host</span> · <span class="i">Nexplay</span></span><span class="r">Feb 2026 – Present</span></div>
       <ul>
         <li>Host live selling sessions for partnered brands such as Sassy Color, Hikari and Snailwhite.</li>
         <li>Drive audience interaction in real time and adjust strategy using live engagement and sales metrics.</li>
       </ul>
     </div>
     <div class="entry">
-      <div class="row"><span class="b">Live Host / Operator</span><span class="r">Jun 2025 – Jan 2026</span></div>
-      <p class="i">Unicharm</p>
+      <div class="row"><span><span class="b">Live Host / Operator</span> · <span class="i">Unicharm</span></span><span class="r">Jun 2025 – Jan 2026</span></div>
       <ul><li>Managed product listings, carts and customer questions during live sessions, and tracked analytics and inventory.</li></ul>
     </div>
     <div class="entry">
-      <div class="row"><span class="b">Service Crew</span><span class="r">Apr 2023 – Oct 2023</span></div>
-      <p class="i">McDonald’s (Golden Arches Development Corporation)</p>
+      <div class="row"><span><span class="b">Service Crew</span> · <span class="i">McDonald’s (Golden Arches Development Corporation)</span></span><span class="r">Apr 2023 – Oct 2023</span></div>
       <ul><li>Served customers and resolved concerns quickly and accurately in a fast-paced environment.</li></ul>
     </div>
 

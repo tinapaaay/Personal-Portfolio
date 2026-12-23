@@ -10,7 +10,7 @@ This project is part of the [Personal Portfolio project on roadmap.sh](https://r
 
 - Home
 - About
-- Projects (with four case studies)
+- Projects (with seven case studies)
 - Articles
 - Contact
 - Résumé
@@ -22,11 +22,11 @@ This project is part of the [Personal Portfolio project on roadmap.sh](https://r
 - Pinned horizontal scroller of live projects on the home page
 - Scroll animations with GSAP (ScrollTrigger + SplitText): letter-by-letter hero, the name spreading as you scroll, masked headline reveals, words lighting up as you read, and a plum circle that floods the screen
 - Native scrolling and click-to-load live previews, so the page stays smooth; fade-in reveals still work if the animation libraries don't load
-- Case studies for Little Feelings, CSS Casebook, Leemo Cocktails and TrailPeak, and a first article on building the live previews
+- Case studies for TrailPeak, Kongbu, Raven, Leemo Cocktails, CS Expo, Little Feelings and CSS Casebook, and articles on building the live previews and fixing text contrast
 - Contact form that sends real messages through FormSubmit, with an email fallback
 - Printable résumé page and one-page PDF download
 - Branded document template ([document-template.html](document-template.html)) for papers and reports: copy it, fill it in, and print to PDF in the same plum editorial style (see "Document" in [DESIGN.md](DESIGN.md))
-- Share image and Open Graph tags for link previews
+- Share image and Open Graph tags for link previews, a sitemap and a custom 404 page
 - Live previews load only on tap on phones and with data saver on
 - Full-screen plum mobile menu and responsive layout for desktop and mobile
 

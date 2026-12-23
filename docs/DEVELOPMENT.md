@@ -10,23 +10,32 @@ HTML pages share `styles.css` and `script.js`. GSAP/ScrollTrigger/SplitText load
 
 ## Make changes
 
-Edit shared navigation/footer across all HTML pages. Update preview URLs and thumbnails in `index.html` and `projects.html`, content in case/article pages, and the form destination in `contact.html`. Keep `resume.html` and `resume.pdf` synchronized.
+Edit shared navigation/footer across all HTML pages. Update preview URLs and thumbnails in `index.html` and `projects.html`, content in case/article pages, and the form destination in `contact.html`. Keep `resume.html` and `resume.pdf` synchronized. Keep both free of a phone number, because they are public.
+
+When you add a page, add its URL to `sitemap.xml` (leave out `noindex` pages). `404.html` uses links that start with `/Personal-Portfolio/`, because GitHub Pages can serve it at any address; to preview it, serve the folder above the repository and open `/Personal-Portfolio/404.html`.
 
 ## Source map
 
+- [`404.html`](../404.html)
 - [`about.html`](../about.html)
+- [`article-contrast.html`](../article-contrast.html)
 - [`article-live-previews.html`](../article-live-previews.html)
 - [`articles.html`](../articles.html)
+- [`case-cs-expo.html`](../case-cs-expo.html)
 - [`case-css-casebook.html`](../case-css-casebook.html)
+- [`case-kongbu.html`](../case-kongbu.html)
 - [`case-leemo-cocktails.html`](../case-leemo-cocktails.html)
 - [`case-little-feelings.html`](../case-little-feelings.html)
+- [`case-raven.html`](../case-raven.html)
 - [`case-trailpeak.html`](../case-trailpeak.html)
 - [`contact.html`](../contact.html)
+- [`document-template.html`](../document-template.html)
 - [`index.html`](../index.html)
 - [`projects.html`](../projects.html)
 - [`resume.html`](../resume.html)
 - [`resume.pdf`](../resume.pdf)
 - [`script.js`](../script.js)
+- [`sitemap.xml`](../sitemap.xml)
 - [`styles.css`](../styles.css)
 
 ## Verification
