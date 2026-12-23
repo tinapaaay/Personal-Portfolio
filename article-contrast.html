@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What an Automated Test Taught Me About Contrast | Christine Joy Espiritu</title>
+  <meta name="description" content="How a scan of 17 pages found text at 1.53:1 contrast, how I fixed it, and what a scan still can’t tell you.">
+  <meta name="author" content="Christine Joy Espiritu">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="What an Automated Test Taught Me About Contrast | Christine Joy Espiritu">
+  <meta property="og:description" content="How a scan of 17 pages found text at 1.53:1 contrast, how I fixed it, and what a scan still can’t tell you.">
+  <meta property="og:url" content="https://tinapaaay.github.io/Personal-Portfolio/article-contrast.html">
+  <meta property="og:image" content="https://tinapaaay.github.io/Personal-Portfolio/images/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ece5da">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="favicon_io/round-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="favicon_io/round-192.png" sizes="192x192" type="image/png">
+  <link rel="apple-touch-icon" href="favicon_io/apple-touch-icon.png">
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link cap" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand cap" href="index.html" aria-label="Tinapay home">Tinapay</a>
+    <nav id="site-nav" class="site-nav cap" aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Work</a></li>
+        <li><a href="articles.html" aria-current="page">Writing</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <p class="nav-foot cap">Christine Joy Espiritu · Portfolio ’26</p>
+    </nav>
+    <button class="menu-toggle cap" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="label">Menu</span><span class="bars" aria-hidden="true"></span>
+    </button>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <article class="post" aria-labelledby="page-title">
+      <header class="page-hero post-hero">
+        <div class="wrap post-wrap">
+          <p class="cap" data-reveal><a href="articles.html">← All writing</a><span class="rule"></span>Notes · December 2026 · 2 min read</p>
+          <h1 class="title post-title" id="page-title" data-reveal>What an automated test taught me about <em>contrast</em></h1>
+          <p class="lead" data-reveal>Some text on our event website was very hard to read. A test caught it before I did.</p>
+        </div>
+      </header>
+
+      <div class="wrap post-wrap post-body">
+        <p>I was on the Dev Team for the CS Expo and DevDay 2026 website. One of my tasks was to add automatic accessibility checks to every public page. As soon as they ran, they found a real problem.</p>
+
+        <h2>What the number means</h2>
+        <p>Contrast ratio compares how light or dark text is against its background. It runs from 1:1, where the text is invisible, to 21:1, which is black on white. WCAG AA asks for at least <strong>4.5:1</strong> for normal text.</p>
+        <p>The secondary text on our cream ticket cards measured <strong>1.53:1</strong>.</p>
+
+        <h2>How the check works</h2>
+        <p>I used Playwright to open each page and axe to scan it. This is a simplified version of the idea, not the team’s code:</p>
+        <pre><code>import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+
+for (const path of ["/", "/schedule", "/projects"]) {
+  test(`${path} has no accessibility violations`, async ({ page }) =&gt; {
+    await page.goto(path);
+    const { violations } = await new AxeBuilder({ page }).analyze();
+    expect(violations).toEqual([]);
+  });
+}</code></pre>
+        <p>The real suite covers 17 pages at phone width, at desktop width, and again with reduced motion turned on. That’s 51 scans.</p>
+
+        <h2>The fix was already in the design system</h2>
+        <p>I didn’t need a new color. The team’s design tokens already had one that worked, and switching to it raised the contrast to <strong>5.94:1</strong>. The cards kept their look, and the text became readable.</p>
+
+        <h2>What a scan can’t tell you</h2>
+        <p>A passing scan doesn’t mean a page is accessible. axe can measure contrast and spot a missing label. It can’t tell you whether the label makes sense, or whether the keyboard order feels logical. A person still has to use the page.</p>
+
+        <h2>What happened next</h2>
+        <p>All 51 scans passed, but my pull request wasn’t reviewed before the event, so the checks never reached the live site. Next time I’ll ask a specific person for a review early and explain what the change protects.</p>
+        <p>Text that looks fine to me can be unreadable for someone with low vision. A test can catch that every time, instead of relying on someone to notice.</p>
+
+        <p class="post-end"><a class="btn cap" href="case-cs-expo.html">Read the case study <span aria-hidden="true">→</span></a></p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top cap">
+        <p>© 2026 Christine Joy Espiritu</p>
+        <ul class="footer-links">
+          <li><a href="resume.html">Résumé</a></li>
+          <li><a href="https://www.linkedin.com/in/tinapay/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://github.com/tinapaaay" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.instagram.com/_tina_pay/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com/01eyojenitsirhc/" target="_blank" rel="noopener">Facebook</a></li>
+        </ul>
+        <a class="to-top" href="#top">Back to top ↑</a>
+      </div>
+      <p class="footer-word" aria-hidden="true">TINAPAY</p>
+    </div>
+  </footer>
+</body>
+</html>
